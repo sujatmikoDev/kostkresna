@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin Kost Kresna</title>
+<meta name="theme-color" content="#faf6f1" id="tc">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--h:268;--l:46%;--a:hsl(var(--h) 78% var(--l));--bg:#faf6f1;--fg:hsl(var(--h) 40% 14%);--card:#fff;--mut:hsl(var(--h) 14% 38%);--line:hsl(var(--h) 30% 20%/.12);--at:var(--a)}
+[data-k=g]{--bg:hsl(var(--h) 45% 7%);--fg:#f5f1fb;--card:hsl(var(--h) 30% 15%);--mut:hsl(var(--h) 15% 72%);--line:rgba(255,255,255,.13);--at:hsl(var(--h) 90% 76%);color-scheme:dark}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.55;min-height:100dvh}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--at);outline-offset:2px}
+.w{max-width:960px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 18px;border-radius:99px;font-weight:700;font-size:.88rem;background:var(--a);color:#fff}
+.btn.o{background:transparent;color:var(--fg);border:1px solid var(--line)}.btn.g{background:#1fa855}.btn.r{background:#c62828}.btn.s{padding:7px 13px;font-size:.8rem}.btn:disabled{opacity:.5}
+input,select{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
+label{display:block;font-size:.8rem;font-weight:700;color:var(--mut);margin:12px 0 5px}
+h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}.sub{color:var(--mut);font-size:.9rem;margin-bottom:18px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .w{display:flex;align-items:center;gap:8px;padding:10px 16px}.top b{margin-right:auto;font-weight:800}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:99px;background:var(--line);overflow-x:auto;margin-bottom:20px}
+.tabs button{flex:1;padding:9px 14px;border-radius:99px;font-weight:600;font-size:.85rem;white-space:nowrap;color:var(--mut)}
+.tabs button.on{background:var(--a);color:#fff}
+.tab{display:none}.tab.on{display:block}
+#lg{max-width:380px;margin:12vh auto;padding:28px;text-align:center}
+.grid{display:grid;gap:12px}@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.tc{padding:16px}.hd{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.mt{font-size:.8rem;color:var(--mut);margin:4px 0 8px}.mt a{text-decoration:underline}
+.bd{font-size:.7rem;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.bd.ok{background:#dff5e6;color:#166534}.bd.pd{background:#ffe9d1;color:#9a3d00}
+.late{color:#c62828}.soon{color:#c2570c}
+.chip{display:inline-block;margin:2px 3px 2px 0;font-size:.68rem;padding:2px 9px;border-radius:99px}
+.chip.y{background:#dff5e6;color:#166534}.chip.n{background:#fde0e0;color:#a31515}.chip.x{background:var(--line);color:var(--mut)}
+.ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rem{padding:16px;margin-bottom:16px;border-color:#f3b4b4}.rem div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.88rem}.rem div:last-child{border:0}
+.mc{display:flex;gap:12px;padding:12px;align-items:center}.mc img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--line);flex:none}
+.mc .f{flex:1;min-width:0}.mc input{padding:8px 10px;font-size:.85rem}.mc small{color:var(--mut);font-weight:700}
+dialog{border:0;border-radius:22px;padding:22px;width:min(92vw,380px);background:var(--card);color:var(--fg);margin:auto}dialog::backdrop{background:rgba(10,5,20,.65)}
+#ts{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1b1230;color:#fff;padding:11px 20px;border-radius:99px;font-size:.88rem;font-weight:600;transition:.25s;z-index:99;max-width:90vw}#ts.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="lg" class="card" hidden>
+ <h2>Admin Panel</h2><p class="sub">Masuk untuk mengelola Kost Kresna.</p>
+ <input type="password" id="pw" placeholder="Password" autocomplete="current-password">
+ <button class="btn" id="go" style="width:100%;margin-top:14px">Masuk</button>
+ <a href="index.html" class="sub" style="display:block;margin-top:16px">Kembali ke website</a>
+</div>
+
+<div id="db" hidden>
+ <div class="top"><div class="w"><b>Admin Kresna</b><a class="btn o s" href="index.html">Lihat Web</a><button class="btn o s" id="lo">Keluar</button></div></div>
+ <div class="w">
+  <div class="tabs" id="tabs"><button data-t="pg" class="on">Penghuni</button><button data-t="gl">Galeri &amp; Hero</button><button data-t="sh">Database</button><button data-t="ak">Akun</button></div>
+
+  <div class="tab on" id="t-pg">
+   <h2>Penghuni</h2><p class="sub">Data masuk dari Google Form. Verifikasi untuk menampilkannya di web (nama disamarkan otomatis).</p>
+   <div id="rem"></div><div class="grid" id="ten"></div>
+  </div>
+
+  <div class="tab" id="t-gl">
+   <h2>Galeri &amp; Hero</h2><p class="sub">Foto dikompres otomatis sebelum diunggah ke Drive.</p>
+   <div class="card" style="padding:18px;margin-bottom:18px;max-width:520px">
+    <label style="margin-top:0">Penempatan</label><select id="ut"><option value="Galeri">Galeri (grid)</option><option value="Hero">Hero (carousel beranda)</option></select>
+    <label>Caption (galeri, opsional)</label><input id="uc" maxlength="350" placeholder="Misal: Dapur Bersama">
+    <label>Foto</label><input type="file" id="uf" accept="image/jpeg,image/png,image/webp">
+    <button class="btn" id="up" style="width:100%;margin-top:14px">Unggah</button>
+   </div>
+   <div class="grid" id="med"></div>
+  </div>
+
+  <div class="tab" id="t-sh">
+   <h2>Database</h2><p class="sub">Catatan pembayaran, headline, dan data mentah ada di Google Sheet.</p>
+   <a class="btn g" target="_blank" rel="noopener" href="https://docs.google.com/spreadsheets/d/1LAHwjkI_AQpZTV3ti1kmVOOOI1MXUpQTLgXqzwvSBWI/edit?gid=1573496081#gid=1573496081">Buka Spreadsheet</a>
+  </div>
+
+  <div class="tab" id="t-ak">
+   <h2>Akun</h2><p class="sub">Ganti password admin secara berkala.</p>
+   <div class="card" style="padding:18px;max-width:380px"><label style="margin-top:0">Password baru</label><input type="password" id="np" minlength="6" placeholder="Minimal 6 karakter" autocomplete="new-password"><button class="btn" id="cp" style="width:100%;margin-top:14px">Simpan password</button></div>
+  </div>
+ </div>
+</div>
+
+<dialog id="pd"><h2 style="font-size:1.2rem">Catat Pembayaran</h2><p class="sub" id="pn" style="margin-bottom:0"></p>
+ <label>Tanggal bayar</label><input type="date" id="pt">
+ <label>Nominal (opsional)</label><input type="number" id="pm" placeholder="800000">
+ <label>Catatan (opsional)</label><input id="po" placeholder="Transfer / tunai">
+ <div class="ac" style="margin-top:18px"><button class="btn o" style="flex:1" id="pc">Batal</button><button class="btn" style="flex:1" id="ps">Simpan</button></div>
+</dialog>
+<div id="ts" role="status"></div>
+
+<script>
+const GAS_URL="https://script.google.com/macros/s/AKfycbzs6-NCePz4om8S9_BTeiiEcNFT8Zt70f9agE0NrOq9Y7G1Jk7n4H7kS7fVKBG_8TdHfg/exec";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const TH={biru:[215,44],hijau:[160,28],oranye:[24,40],ungu:[268,46],rose:[345,46]};
+(function(){const T=Object.assign({m:'auto',c:'ungu'},JSON.parse(store.get('kresna_theme')||'{}')),t=TH[T.c]||TH.ungu,d=document.documentElement;
+ d.style.setProperty('--h',t[0]);d.style.setProperty('--l',t[1]+'%');
+ const dk=T.m==='gelap'||(T.m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);d.dataset.k=dk?'g':'t';$('#tc').content=dk?'#120a20':'#faf6f1'})();
+let tk=store.get('Kresna_token'),PAY=[],PR=null;
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function toast(m){const t=$('#ts');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3000)}
+function show(){$('#lg').hidden=!!tk;$('#db').hidden=!tk;if(tk)load()}
+function out(){tk=null;store.del('Kresna_token');show()}
+async function api(action,payload){try{const r=await fetch(GAS_URL,{method:'POST',body:JSON.stringify({action,token:tk,payload}),headers:{'Content-Type':'text/plain;charset=utf-8'}});const j=await r.json();if(j.status==='error'&&/Unauthorized/i.test(j.message||'')){toast('Sesi berakhir, silakan masuk lagi');out()}return j}catch(e){toast('Koneksi error');return null}}
+async function login(){const b=$('#go');b.disabled=true;b.textContent='Memeriksa...';
+ try{const r=await fetch(GAS_URL,{method:'POST',body:JSON.stringify({action:'adminLogin',password:$('#pw').value}),headers:{'Content-Type':'text/plain;charset=utf-8'}});const j=await r.json();
+  if(j.status==='success'){tk=j.token;store.set('Kresna_token',tk);$('#pw').value='';show()}else toast(j.message||'Password salah')}catch(e){toast('Koneksi error')}
+ b.disabled=false;b.textContent='Masuk'}
+$('#go').onclick=login;$('#pw').onkeydown=e=>{if(e.key==='Enter')login()};$('#lo').onclick=out;
+$('#tabs').onclick=e=>{const t=e.target.dataset.t;if(!t)return;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('.tab').forEach(x=>x.classList.toggle('on',x.id==='t-'+t))};
+
+async function load(){const r=await api('getAdminData');if(!r||r.status!=='success')return;PAY=r.data.payments||[];rt(r.data.tenants||[]);rm(r.data.media||[])}
+function chips(nama,dueS,regS,dd){const due=new Date(dueS),reg=regS?new Date(regS):null;
+ const paid=new Set(PAY.filter(p=>p[1]===nama).map(p=>{const d=new Date(p[2]);return d.getFullYear()+'-'+d.getMonth()}));let o='';
+ for(let i=3;i>=0;i--){const d=new Date(due.getFullYear(),due.getMonth()-i,1);if(reg&&d<new Date(reg.getFullYear(),reg.getMonth(),1))continue;
+  const ok=paid.has(d.getFullYear()+'-'+d.getMonth()),cur=i===0,fut=cur&&dd>3;
+  o+=`<span class="chip ${ok?'y':fut?'x':'n'}">${BLN[d.getMonth()]} ${ok?'✓':fut?'·':'✗'}</span>`}
+ return o}
+function rt(rows){const today=new Date();today.setHours(0,0,0,0);const rem=[];let h='';
+ rows.forEach((r,i)=>{if(!r[0]&&!r[1])return;const row=i+2,v=r[7]==='TERVERIFIKASI';let cls='',bg='',ch='';
+  if(r[11]){const due=new Date(r[11]);due.setHours(0,0,0,0);const dd=Math.ceil((due-today)/864e5);
+   if(v){ch=chips(r[1],r[11],r[0],dd);if(dd<=3)rem.push({n:r[1],hp:r[3],due,dd})}
+   if(dd<=0){cls='late';bg='<span class="chip n">Jatuh tempo</span>'}else if(dd<=3){cls='soon';bg=`<span class="chip n">H-${dd}</span>`}}
+  const t=r[0]?new Date(r[0]).toLocaleDateString('id-ID'):'-',hp=String(r[3]||'').replace(/\D/g,'').replace(/^0/,'62');
+  h+=`<div class="card tc"><div class="hd"><b class="${cls}">${esc(r[1])}</b><span class="bd ${v?'ok':'pd'}">${esc(r[7]||'PENDING')}</span></div>
+  <div class="mt">Daftar ${t} · <a href="https://wa.me/${esc(hp)}" target="_blank" rel="noopener">${esc(r[3])}</a>${r[5]?` · <a href="${esc(r[5])}" target="_blank" rel="noopener">KTP</a>`:''}${r[6]?` · <a href="${esc(r[6])}" target="_blank" rel="noopener">KK</a>`:''}</div>
+  ${bg}${ch}<div class="ac">${v?`<button class="btn g s" data-a="p" data-r="${row}" data-n="${esc(r[1])}">Bayar</button>`:`<button class="btn s" data-a="v" data-r="${row}">Verifikasi</button>`}<button class="btn r s" data-a="d" data-r="${row}">Hapus</button></div></div>`});
+ $('#ten').innerHTML=h||'<p class="sub">Belum ada pendaftar.</p>';
+ rem.sort((a,b)=>a.dd-b.dd);
+ $('#rem').innerHTML=rem.length?`<div class="card rem"><b>Perlu ditagih (${rem.length})</b>${rem.map(x=>{const tg=x.due.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),hp=String(x.hp||'').replace(/\D/g,'').replace(/^0/,'62'),lb=x.dd<0?`Terlambat ${-x.dd} hari`:x.dd===0?'Jatuh tempo hari ini':`${x.dd} hari lagi`,m=encodeURIComponent(`Halo ${x.n}, kami mengingatkan pembayaran kost Kresna jatuh tempo pada ${tg}. Mohon konfirmasi jika sudah transfer. Terima kasih 🙏`);
+  return `<div><span><b class="${x.dd<=0?'late':'soon'}">${esc(x.n)}</b> · ${lb}</span><a class="btn g s" target="_blank" rel="noopener" href="https://wa.me/${hp}?text=${m}">Ingatkan</a></div>`}).join('')}</div>`:''}
+function rm(list){$('#med').innerHTML=list.map(m=>`<div class="card mc"><img src="https://drive.google.com/thumbnail?id=${encodeURIComponent(m.id)}&sz=w200" alt="" loading="lazy"><div class="f"><small>${esc(m.type)}</small>${m.type==='Galeri'?`<input id="cap-${m.row}" value="${esc(m.caption)}" maxlength="350" placeholder="Caption">`:'<p class="sub" style="margin:4px 0 0">Hero tanpa caption</p>'}</div>${m.type==='Galeri'?`<button class="btn s" data-a="c" data-r="${m.row}">Simpan</button>`:''}<button class="btn r s" data-a="x" data-r="${m.row}">Hapus</button></div>`).join('')||'<p class="sub">Belum ada foto.</p>'}
+
+async function act(a,r,n){let res;
+ if(a==='v'){if(!confirm('Verifikasi data ini? Nama dan No HP akan disamarkan di web publik.'))return;toast('Memproses...');res=await api('updateTenant',{row:r,status:'TERVERIFIKASI'})}
+ else if(a==='d'){if(!confirm('HAPUS PERMANEN data penghuni ini? Tidak bisa dikembalikan.'))return;res=await api('deleteTenant',{row:r})}
+ else if(a==='x'){if(!confirm('Hapus foto ini dari website?'))return;res=await api('deleteMedia',{row:r})}
+ else if(a==='c'){res=await api('updateCaption',{row:r,caption:$('#cap-'+r).value});if(res&&res.status==='success')return toast('Caption tersimpan')}
+ else if(a==='p'){PR=r;$('#pn').textContent=n;$('#pt').value=new Date().toISOString().slice(0,10);$('#pm').value=$('#po').value='';return $('#pd').showModal()}
+ if(res&&res.status==='success'){toast(res.message||'Berhasil');load()}else if(res)toast(res.message||'Gagal')}
+$('#db').onclick=e=>{const b=e.target.closest('button[data-a]');if(b)act(b.dataset.a,b.dataset.r,b.dataset.n)};
+$('#pc').onclick=()=>$('#pd').close();
+$('#ps').onclick=async()=>{const t=$('#pt').value;if(!t)return toast('Isi tanggal bayar');
+ const r=await api('recordPayment',{row:PR,tglBayar:t,nominal:$('#pm').value,catatan:$('#po').value});
+ if(r&&r.status==='success'){$('#pd').close();toast(r.message);load()}else if(r)toast(r.message||'Gagal menyimpan')};
+
+$('#up').onclick=()=>{const f=$('#uf').files[0];if(!f)return toast('Pilih foto dulu');const b=$('#up');b.disabled=true;
+ const rd=new FileReader();rd.onload=e=>{const im=new Image();im.onload=async()=>{
+  let w=im.width,h=im.height;const M=1600;if(w>h){if(w>M){h*=M/w;w=M}}else if(h>M){w*=M/h;h=M}
+  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);
+  toast('Mengunggah ke Drive...');
+  const r=await api('uploadImage',{base64:c.toDataURL('image/jpeg',.85).split(',')[1],type:$('#ut').value,caption:$('#uc').value});
+  b.disabled=false;if(r&&r.status==='success'){toast('Upload berhasil');$('#uf').value=$('#uc').value='';load()}else if(r)toast(r.message||'Upload gagal')};
+  im.onerror=()=>{b.disabled=false;toast('File bukan gambar valid')};im.src=e.target.result};rd.readAsDataURL(f)};
+$('#cp').onclick=async()=>{const p=$('#np').value;if(p.length<6)return toast('Password minimal 6 karakter');if(!confirm('Ganti password admin?'))return;
+ const r=await api('changePassword',{newPassword:p});if(r){toast(r.message);if(r.status==='success')$('#np').value=''}};
+show();
+</script>
+</body>
+</html>
